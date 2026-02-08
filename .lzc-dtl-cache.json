@@ -1,0 +1,38 @@
+{
+  "name": "Taskcafe",
+  "package": "xyz.mxue.taskcafe",
+  "description": "带有看板的开源项目管理工具",
+  "homepage": "https://github.com/JordanKnott/taskcafe",
+  "author": "JordanKnott",
+  "app_features": [],
+  "subdomain": "taskcafe",
+  "version": "0.0.1",
+  "iconPath": "lzc-app-icon.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "taskcafe_3333_3333": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_taskcafe_taskcafe_latest": {
+    "originalImage": "taskcafe/taskcafe:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/taskcafe/taskcafe:8a26080bcd4a996e",
+    "timestamp": "2025-04-09T13:32:41.354Z"
+  },
+  "taskcafe_volume_taskcafe-uploads_/root/uploads_action": "emptyDir",
+  "taskcafe_volume_/root/uploads_location": "app_data",
+  "image_postgres_12.3-alpine": {
+    "originalImage": "postgres:12.3-alpine",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:100dd360878282bc",
+    "timestamp": "2025-04-09T13:33:17.073Z"
+  },
+  "postgres_volume_taskcafe-postgres_/var/lib/postgresql/data_action": "emptyDir",
+  "postgres_volume_/var/lib/postgresql/data_location": "app_data"
+}

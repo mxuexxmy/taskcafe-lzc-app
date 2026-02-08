@@ -1,0 +1,34 @@
+lzc-sdk-version: "0.1"
+name: Taskcafe
+package: xyz.mxue.taskcafe
+version: 0.0.1
+description: 带有看板的开源项目管理工具
+homepage: https://github.com/JordanKnott/taskcafe
+author: JordanKnott
+application:
+  subdomain: taskcafe
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://taskcafe.xyz.mxue.taskcafe.lzcapp:3333/
+services:
+  taskcafe:
+    image: registry.lazycat.cloud/mxuexxmy/taskcafe/taskcafe:8a26080bcd4a996e
+    environment:
+      - TASKCAFE_DATABASE_HOST=postgres
+      - TASKCAFE_MIGRATE=true
+    depends_on:
+      - postgres
+    binds:
+      - /lzcapp/var/uploads:/root/uploads
+  postgres:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:100dd360878282bc
+    environment:
+      - POSTGRES_USER=taskcafe
+      - POSTGRES_PASSWORD=taskcafe_test
+      - POSTGRES_DB=taskcafe
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
